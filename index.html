@@ -12,7 +12,137 @@
 @media(max-width:980px){.layout{grid-template-columns:1fr}.sidebar{position:relative;top:auto;max-height:270px}.lesson-link{min-width:220px}.module-group{display:inline-block;vertical-align:top;width:min(100%,320px);margin-right:8px}.sidebar{white-space:normal}.metrics{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:650px){.shell{width:calc(100% - 14px);padding-top:8px}.hero{padding:19px;border-radius:19px}.hero-grid{grid-template-columns:1fr}.hero-actions{justify-content:flex-start}.hero-actions .btn{flex:1}.layout{gap:10px}.sidebar{padding:10px;max-height:245px}.content-card{padding:15px}.lesson-hero{padding:17px}.objective-grid,.two-col,.overview-grid{grid-template-columns:1fr}.pattern-grid{grid-template-columns:1fr}.vocab-grid{grid-template-columns:1fr 1fr}.skill-grid{grid-template-columns:1fr 1fr}.lesson-footer{flex-wrap:wrap}.lesson-footer .btn{flex:1}.hero:after{right:5px;top:7px;font-size:90px}.progress-top{align-items:flex-start;flex-direction:column}}
 @media(max-width:390px){.vocab-grid{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}.btn{font-size:11px;padding:9px 10px}}
-</style></head>
+</style>
+<style id="responsive-device-support">
+/* Device support: desktop, iPad/tablets and mobile phones */
+html{scroll-padding-top:14px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{min-width:320px;overflow-x:hidden}
+button,.btn,.lesson-link,.option,.sound-word{touch-action:manipulation}
+.btn,.lesson-link,.option,.sound-word{min-height:44px}
+input,textarea,select{max-width:100%;font-size:16px}
+img,svg,video,canvas,iframe{max-width:100%}
+.shell,.layout,.main,.sidebar,#lessonNav,.content-card,.two-col>*{min-width:0}
+.content-card{overflow:hidden}
+.rubric-wrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.rubric{min-width:620px}
+.writing-area{font-size:16px;min-height:150px}
+button:focus-visible,.btn:focus-visible,.lesson-link:focus-visible,.option:focus-visible,.sound-word:focus-visible{outline:3px solid #8f86ff;outline-offset:2px}
+
+/* Wide desktop */
+@media(min-width:1200px){
+  .shell{width:min(1320px,calc(100% - 48px))}
+  .layout{grid-template-columns:290px minmax(0,1fr);gap:20px}
+  .sidebar{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-x:hidden;overflow-y:auto}
+}
+
+/* Small laptops and tablets in landscape */
+@media(min-width:900px) and (max-width:1199px){
+  .shell{width:calc(100% - 32px)}
+  .layout{grid-template-columns:245px minmax(0,1fr);gap:14px}
+  .sidebar{position:sticky;top:10px;max-height:calc(100vh - 20px);overflow-x:hidden;overflow-y:auto}
+  .content-card{padding:18px}
+  .vocab-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .objective-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* Tablets in portrait and narrow screens: module navigation becomes swipeable */
+@media(max-width:899px){
+  .layout{grid-template-columns:minmax(0,1fr);gap:14px}
+  .sidebar{position:relative;top:auto;max-height:none;overflow:hidden;padding:12px}
+  .sidebar-head{margin-bottom:10px}
+  #lessonNav{display:flex;align-items:stretch;gap:12px;width:100%;overflow-x:auto;overflow-y:hidden;padding:2px 2px 10px;scroll-snap-type:x proximity;scrollbar-width:thin;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+  .module-group{display:block;flex:0 0 min(42vw,310px);width:auto;min-width:250px;max-height:285px;overflow-y:auto;overflow-x:hidden;vertical-align:initial;margin:0;padding:7px;border:1px solid #263956;border-radius:13px;background:#0a1423;scroll-snap-align:start;overscroll-behavior-y:contain}
+  .module-title{position:sticky;top:0;z-index:1;background:#0a1423;padding:8px 7px}
+  .lesson-link{width:100%;min-width:0;grid-template-columns:28px minmax(0,1fr) 18px;padding:9px 7px;min-height:48px}
+  .lesson-name{overflow-wrap:anywhere}
+  .sidebar>.btn{display:inline-flex;align-items:center;justify-content:center;width:auto!important;max-width:100%;margin:5px 7px 0 0;padding:9px 12px}
+  .toolbar{gap:10px}
+  .toolbar-left,.toolbar-right{min-width:0}
+  .objective-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .skill-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .vocab-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* Phones */
+@media(max-width:650px){
+  .shell{width:calc(100% - 16px);padding:8px 0 calc(28px + env(safe-area-inset-bottom))}
+  .hero{padding:17px;border-radius:18px}
+  .hero-grid{grid-template-columns:minmax(0,1fr);gap:16px}
+  .hero h1{font-size:clamp(29px,9vw,42px)}
+  .hero p{font-size:13px;max-width:100%}
+  .hero-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .hero-actions .btn{width:100%;min-width:0;padding:10px 8px;font-size:11px}
+  .studentline{margin-top:15px}
+  .progress-card{padding:11px;margin-top:14px}
+  .metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .metric{padding:9px}
+  .metric strong{font-size:15px}
+  .metric span{font-size:10px;line-height:1.35}
+  .sidebar{padding:9px;border-radius:14px}
+  .sidebar-head b{font-size:12px}
+  #lessonNav{gap:9px}
+  .module-group{flex-basis:min(82vw,330px);min-width:min(82vw,330px);max-height:260px;padding:6px}
+  .module-title{font-size:9px}
+  .lesson-link{grid-template-columns:27px minmax(0,1fr) 16px;gap:7px;padding:8px 6px}
+  .lesson-name{font-size:11px}
+  .lesson-link small{font-size:9px}
+  .sidebar>.btn{width:100%!important;margin:6px 0 0;min-height:42px}
+  .toolbar{display:flex;flex-direction:column;align-items:stretch;margin-bottom:10px}
+  .toolbar-left{flex-wrap:wrap;gap:6px}
+  .toolbar-right{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}
+  .toolbar-right .btn{width:100%;padding:9px 5px}
+  .content-card{padding:13px;border-radius:15px;margin-bottom:10px}
+  .lesson-hero{padding:15px;border-radius:15px}
+  .lesson-hero h2{font-size:clamp(24px,7vw,32px)}
+  .lesson-hero p{font-size:12px}
+  .section-title{font-size:15px;align-items:flex-start}
+  .section-title .icon{flex:0 0 30px}
+  .objective-grid,.two-col,.overview-grid,.pattern-grid{grid-template-columns:minmax(0,1fr)}
+  .vocab-grid,.skill-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lesson-footer{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .lesson-footer .btn{width:100%;min-width:0;padding:10px 7px}
+  .lesson-footer .footer-note{grid-column:1/-1;text-align:center;order:-1}
+  .read-box,.listening-script{font-size:12px;padding:12px;overflow-wrap:anywhere}
+  .task-box,.record-panel,.grammar-box{padding:12px}
+  .writing-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .writing-controls .btn{width:100%;min-width:0;padding:9px 7px}
+  .writing-area{min-height:155px}
+  .quiz-box{padding:11px}
+  .option{padding:11px;font-size:12px;line-height:1.4;text-align:left}
+  .toast{bottom:calc(12px + env(safe-area-inset-bottom));max-width:calc(100vw - 24px);text-align:center}
+}
+
+/* Compact phones */
+@media(max-width:390px){
+  .shell{width:calc(100% - 12px)}
+  .hero{padding:14px}
+  .hero-actions{grid-template-columns:minmax(0,1fr)}
+  .hero-actions .btn{min-height:42px}
+  .vocab-grid{grid-template-columns:minmax(0,1fr)}
+  .skill-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .content-card{padding:11px}
+  .lesson-hero{padding:13px}
+  .lesson-footer{grid-template-columns:minmax(0,1fr)}
+  .lesson-footer .footer-note{grid-column:auto}
+  .writing-controls{grid-template-columns:minmax(0,1fr)}
+}
+
+/* Short landscape phone screens */
+@media(max-width:899px) and (orientation:landscape) and (max-height:520px){
+  .hero{padding:13px}
+  .studentline{margin-top:10px}
+  .progress-card{margin-top:10px}
+  .module-group{max-height:190px}
+  .sidebar{padding:8px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
+}
+</style>
+
+</head>
 <body><div class="shell">
 <header class="hero"><div class="hero-grid"><div><div class="eyebrow">ENGLISH FOR RETAIL • CUSTOMER CARE • E-COMMERCE</div><h1>GIFT HUB<br>ENGLISH LAB</h1><p>Curso profissional de inglês A1–A2 para desenvolver a comunicação da Leticia em situações de loja, catálogo, atendimento, pedidos online, entregas e suporte ao cliente.</p><div class="studentline"><div class="avatar">L</div><div><small>STUDENT • PERSONALIZED PROGRAM</small><strong>Leticia • 24 lessons • A1 → A2</strong></div></div></div><div class="hero-actions"><button class="btn" id="themeBtn" onclick="toggleTheme()">☼ Light mode</button><button class="btn" onclick="speakText('Welcome to Gift Hub English Lab. Let’s practice English!')">🔊 Welcome audio</button><button class="btn" onclick="stopSpeech()">■ Stop audio</button></div></div>
 <div class="progress-card"><div class="progress-top"><span id="progressText">0 / 24 lessons completed</span><span id="progressPercent">0% complete</span></div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><div class="metrics"><div class="metric"><strong>24h</strong><span>Total guided study time</span></div><div class="metric"><strong>2×</strong><span>Lessons per week</span></div><div class="metric"><strong>4</strong><span>Professional modules</span></div><div class="metric"><strong>A1–A2</strong><span>CEFR learning target</span></div></div></div></header>
@@ -28,7 +158,7 @@ const savedDone = JSON.parse(localStorage.getItem('giftHubDone') || '[]');
 const savedWriting = JSON.parse(localStorage.getItem('giftHubWriting') || '{}');
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
-function nav(){let out='';for(let m=0;m<4;m++){out+=`<section class="module-group"><div class="module-title">${moduleNames[m]}</div>`;lessons.forEach((l,i)=>{if(l.module!==m)return;out+=`<button class="lesson-link ${savedDone.includes(i)?'done':''} ${current===i?'active':''}" data-lesson="${i}" onclick="openLesson(${i})"><span class="num">${String(i+1).padStart(2,'0')}</span><span class="lesson-name">${esc(l.title)}<small>${esc(l.level)} • ${esc(l.tag)}</small></span><span class="done-dot">${savedDone.includes(i)?'✓':''}</span></button>`});out+='</section>';}document.getElementById('lessonNav').innerHTML=out;}
+function nav(){let out='';for(let m=0;m<4;m++){out+=`<section class="module-group"><div class="module-title">${moduleNames[m]}</div>`;lessons.forEach((l,i)=>{if(l.module!==m)return;out+=`<button class="lesson-link ${savedDone.includes(i)?'done':''} ${current===i?'active':''}" data-lesson="${i}" onclick="openLesson(${i})"><span class="num">${String(i+1).padStart(2,'0')}</span><span class="lesson-name">${esc(l.title)}<small>${esc(l.level)} • ${esc(l.tag)}</small></span><span class="done-dot">${savedDone.includes(i)?'✓':''}</span></button>`});out+='</section>';}const root=document.getElementById('lessonNav');root.innerHTML=out;if(current<0){root.scrollLeft=0;}else if(window.matchMedia&&window.matchMedia('(max-width: 899px)').matches){const active=root.querySelector('.lesson-link.active');const group=active&&active.closest('.module-group');if(group){const delta=group.getBoundingClientRect().left-root.getBoundingClientRect().left;root.scrollTo({left:root.scrollLeft+delta,behavior:'auto'});}}}
 function updateProgress(){const n=savedDone.length,p=Math.round(n/lessons.length*100);document.getElementById('progressText').textContent=`${n} / ${lessons.length} lessons completed`;document.getElementById('progressPercent').textContent=p+'% complete';document.getElementById('progressFill').style.width=p+'%';}
 function showOverview(){current=-1;document.getElementById('levelPill').textContent='COURSE MAP';nav();let skills=[['Listening','Compreender pedidos, perguntas, números, status de pedidos e problemas.'],['Speaking','Atender clientes, perguntar, recomendar, confirmar e resolver situações.'],['Reading','Ler catálogos, avisos, formulários, políticas e mensagens de suporte.'],['Writing','Produzir confirmações, e-mails, respostas de chat e relatórios curtos.']];let skillhtml=skills.map(s=>`<div class="skill"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('');let mods=moduleNames.map((n,i)=>`<div class="module-card"><div class="count">MODULE 0${i+1} • LESSONS ${String(i*6+1).padStart(2,'0')}–${String(i*6+6).padStart(2,'0')}</div><h3>${n.split('• ')[1]}</h3><p>${moduleDescriptions[i]}</p></div>`).join('');document.getElementById('view').innerHTML=`<section class="lesson-hero"><div class="tag">PROGRAM OVERVIEW • A1 TO A2</div><h2>English that works at Gift Hub.</h2><p>Um curso centrado em tarefas reais de atendimento e operação. A gramática aparece como ferramenta para comunicar — não como objetivo isolado.</p><div class="skill-chips"><span class="chip">Listening</span><span class="chip">Speaking</span><span class="chip">Reading</span><span class="chip">Writing</span><span class="chip">Vocabulary</span><span class="chip">Grammar</span><span class="chip">Pronunciation</span><span class="chip">Interaction</span></div></section>
 <section class="content-card"><h3 class="section-title"><span class="icon">◎</span> Course structure</h3><div class="overview-grid">${mods}</div></section>
