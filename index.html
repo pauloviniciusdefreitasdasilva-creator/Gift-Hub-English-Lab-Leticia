@@ -144,8 +144,8 @@ button:focus-visible,.btn:focus-visible,.lesson-link:focus-visible,.option:focus
 
 </head>
 <body><div class="shell">
-<header class="hero"><div class="hero-grid"><div><div class="eyebrow">ENGLISH FOR RETAIL • CUSTOMER CARE • E-COMMERCE</div><h1>GIFT HUB<br>ENGLISH LAB</h1><p>Curso profissional de inglês A1–A2 para desenvolver a comunicação da Leticia em situações de loja, catálogo, atendimento, pedidos online, entregas e suporte ao cliente.</p><div class="studentline"><div class="avatar">L</div><div><small>STUDENT • PERSONALIZED PROGRAM</small><strong>Leticia • 24 lessons • A1 → A2</strong></div></div></div><div class="hero-actions"><button class="btn" id="themeBtn" onclick="toggleTheme()">☼ Light mode</button><button class="btn primary" id="audioTestBtn" onclick="testAudio()">▶ Test / enable audio</button><button class="btn" onclick="stopSpeech()">■ Stop audio</button></div></div>
-<div class="progress-card"><div class="progress-top"><span id="progressText">0 / 24 lessons completed</span><span id="progressPercent">0% complete</span></div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><div class="metrics"><div class="metric"><strong>24h</strong><span>Total guided study time</span></div><div class="metric"><strong>2×</strong><span>Lessons per week</span></div><div class="metric"><strong>4</strong><span>Professional modules</span></div><div class="metric"><strong>A1–A2</strong><span>CEFR learning target</span></div></div></div></header>
+<header class="hero"><div class="hero-grid"><div><div class="eyebrow">ENGLISH FOR RETAIL • CUSTOMER CARE • E-COMMERCE</div><h1>GIFT HUB<br>ENGLISH LAB</h1><p>Curso profissional de inglês A1–A2 para desenvolver a comunicação da Leticia em situações de loja, catálogo, atendimento, pedidos online, entregas e suporte ao cliente.</p><div class="studentline"><div class="avatar">L</div><div><small>STUDENT • PERSONALIZED PROGRAM</small><strong>Leticia • 24 lessons • A1 → A2</strong></div></div></div><div class="hero-actions"><button class="btn" id="themeBtn" onclick="toggleTheme()">☼ Light mode</button><button class="btn primary" id="audioTestBtn" onclick="testAudio()">▶ Test audio</button><button class="btn" onclick="stopSpeech()">■ Stop audio</button></div></div>
+<p id="audioStatus" class="footer-note" role="status" aria-live="polite" style="margin:10px 0 0">Tap “Test audio” to check the iPhone/iPad speaker.</p><div class="progress-card"><div class="progress-top"><span id="progressText">0 / 24 lessons completed</span><span id="progressPercent">0% complete</span></div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><div class="metrics"><div class="metric"><strong>24h</strong><span>Total guided study time</span></div><div class="metric"><strong>2×</strong><span>Lessons per week</span></div><div class="metric"><strong>4</strong><span>Professional modules</span></div><div class="metric"><strong>A1–A2</strong><span>CEFR learning target</span></div></div></div></header>
 <div class="layout"><aside class="sidebar"><div class="sidebar-head"><b>Course navigation</b><span>24 lessons</span></div><div id="lessonNav"></div><button class="btn ghost" style="width:100%;margin-top:8px" onclick="showOverview()">▦ Course overview</button><button class="btn ghost" style="width:100%;margin-top:7px" onclick="resetProgress()">↺ Reset course progress</button></aside>
 <main class="main"><div class="toolbar"><div class="toolbar-left"><span class="level-pill" id="levelPill">COURSE MAP</span><span class="footer-note">American English • Practical communication</span></div><div class="toolbar-right"><button class="btn" onclick="setSpeechRate(.8)">0.8×</button><button class="btn" onclick="setSpeechRate(1)">1×</button><button class="btn" onclick="setSpeechRate(1.15)">1.15×</button></div></div><div id="view"></div></main></div>
 <div class="toast" id="toast"></div></div>
@@ -184,42 +184,30 @@ function saveWriting(i,v){savedWriting[i]=v;localStorage.setItem('giftHubWriting
 function clearWriting(i){if(confirm('Clear this writing draft?')){savedWriting[i]='';localStorage.setItem('giftHubWriting',JSON.stringify(savedWriting));document.getElementById('writing-'+i).value='';}}
 function toggleDone(i){let p=savedDone.indexOf(i);if(p>=0)savedDone.splice(p,1);else savedDone.push(i);localStorage.setItem('giftHubDone',JSON.stringify(savedDone));updateProgress();openLesson(i);toast(savedDone.includes(i)?'Lesson marked as completed.':'Completion status updated.');}
 function resetProgress(){if(confirm('Reset all course completion marks? Your writing drafts will remain saved.')){savedDone.splice(0,savedDone.length);localStorage.setItem('giftHubDone','[]');updateProgress();nav();if(current>=0)openLesson(current);toast('Course progress reset.');}}
-let speechVoices=[];
-const isAppleTouchDevice=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-function refreshSpeechVoices(){try{speechVoices=window.speechSynthesis?window.speechSynthesis.getVoices()||[]:[];}catch(e){speechVoices=[];}return speechVoices;}
-function splitSpeechText(value,maxLength=220){const text=String(value||'').replace(/\\s+/g,' ').trim();if(!text)return[];const sentences=text.match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[text];const chunks=[];for(const sentence of sentences){const s=sentence.trim();if(s.length<=maxLength){chunks.push(s);continue;}let part='';for(const word of s.split(' ')){if(part&&((part+' '+word).length>maxLength)){chunks.push(part);part=word;}else{part=part?part+' '+word:word;}}if(part)chunks.push(part);}return chunks;}
 function speakFrom(el){try{speakText(decodeURIComponent(el.dataset.speech||''));}catch(e){speakText(el.dataset.speech||'');}}
+let activeUtterance=null;
 function speakText(text){
  const synth=window.speechSynthesis;
- if(!synth||typeof window.SpeechSynthesisUtterance==='undefined'){toast('This browser does not provide English text-to-speech.');return;}
- const clean=String(text||'').trim();if(!clean){toast('No audio text found.');return;}
- const chunks=splitSpeechText(clean,isAppleTouchDevice?220:300);
- try{
-  // iOS Safari requires speech to begin directly inside a user action.
-  // Cancel and enqueue every chunk synchronously in this click handler.
-  synth.cancel();
-  refreshSpeechVoices();
-  const voice=speechVoices.find(v=>/^en-US$/i.test(v.lang))||speechVoices.find(v=>/^en[-_]/i.test(v.lang));
-  chunks.forEach((phrase,index)=>{
-   const utterance=new SpeechSynthesisUtterance(phrase);
-   utterance.lang=voice&&voice.lang?voice.lang:'en-US';
-   utterance.rate=Math.max(.75,Math.min(1.15,Number(rate)||1));
-   utterance.pitch=1;
-   utterance.volume=1;
-   if(voice)utterance.voice=voice;
-   utterance.onstart=()=>{if(index===0&&isAppleTouchDevice)toast('Audio playing. Keep Safari open while listening.');};
-   utterance.onerror=(event)=>{
-    const error=event&&event.error;
-    if(error==='canceled'||error==='interrupted')return;
-    toast('Safari could not play this audio. Tap Test audio again and check device volume.');
-   };
-   synth.speak(utterance);
-  });
-  if(!chunks.length)toast('No audio text found.');
- }catch(e){toast('Could not start audio. Tap Test audio again.');}
+ if(!synth||typeof window.SpeechSynthesisUtterance==='undefined'){toast('Speech audio is unavailable in this browser.');return;}
+ const clean=String(text||'').replace(/\\s+/g,' ').trim();
+ if(!clean){toast('No audio text found.');return;}
+ // Keep one utterance per tap. Do not call cancel() before speak():
+ // on iOS Safari that sequence can leave the speech engine silent.
+ const utterance=new SpeechSynthesisUtterance(clean);
+ utterance.lang='en-US';
+ utterance.rate=Math.max(.75,Math.min(1.15,Number(rate)||1));
+ utterance.pitch=1;
+ utterance.volume=1;
+ utterance.onstart=()=>{const s=document.getElementById('audioStatus');if(s)s.textContent='Playing English audio…';};
+ utterance.onend=()=>{const s=document.getElementById('audioStatus');if(s)s.textContent='Audio finished.';};
+ utterance.onerror=(event)=>{const s=document.getElementById('audioStatus');if(s)s.textContent='Safari could not start speech audio ('+(event&&event.error?event.error:'unknown error')+').';toast('Safari could not play the audio.');};
+ activeUtterance=utterance;
+ try{synth.speak(utterance);const s=document.getElementById('audioStatus');if(s)s.textContent='Audio requested. Keep this page open while listening.';}
+ catch(e){const s=document.getElementById('audioStatus');if(s)s.textContent='Audio could not be started.';toast('Could not start audio.');}
 }
-function stopSpeech(){if(window.speechSynthesis){try{window.speechSynthesis.cancel();}catch(e){}}}
+function stopSpeech(){const synth=window.speechSynthesis;if(synth){try{synth.cancel();}catch(e){}}activeUtterance=null;const s=document.getElementById('audioStatus');if(s)s.textContent='Audio stopped.';}
 function setSpeechRate(r){rate=r;toast('Audio speed: '+r+'×');}
+function testAudio(){speakText('Hello Leticia. Welcome to Gift Hub English Lab. This is your English listening test.');}
 function testAudio(){speakText('Audio is ready. Welcome to Gift Hub English Lab. Let us practice English together.');}
 function toggleTheme(){document.body.classList.toggle('light');document.getElementById('themeBtn').textContent=document.body.classList.contains('light')?'☾ Dark mode':'☼ Light mode';localStorage.setItem('giftHubTheme',document.body.classList.contains('light')?'light':'dark');}
 async function startRecording(){try{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder){toast('Voice recording is not supported in this browser.');return;}recStream=await navigator.mediaDevices.getUserMedia({audio:true});recChunks=[];recorder=new MediaRecorder(recStream);recorder.ondataavailable=e=>{if(e.data.size)recChunks.push(e.data)};recorder.onstop=()=>{const blob=new Blob(recChunks,{type:recorder.mimeType||'audio/webm'});if(recUrl)URL.revokeObjectURL(recUrl);recUrl=URL.createObjectURL(blob);const a=document.getElementById('recDownload');a.href=recUrl;a.classList.remove('hidden');document.getElementById('recStatus').textContent='Recording ready. Download it to listen again.';recStream.getTracks().forEach(t=>t.stop());};recorder.start();document.getElementById('recStart').disabled=true;document.getElementById('recStop').disabled=false;document.getElementById('recStatus').textContent='Recording… speak in English.';}catch(e){document.getElementById('recStatus').textContent='Microphone unavailable. Check browser permission and try again.';toast('Microphone access was not granted.');}}
